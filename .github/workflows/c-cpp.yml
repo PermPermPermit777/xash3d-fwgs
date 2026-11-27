@@ -1,5 +1,9 @@
 name: Build & Deploy Engine
-on: workflow_dispatch
+on:
+  schedule:
+    - cron:  '0 7 * * 5,6'
+
+  workflow_dispatch:
 
 jobs:
   build:
