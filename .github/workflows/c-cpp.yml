@@ -27,7 +27,7 @@ jobs:
       with:
         fetch-depth: 0
         submodules: recursive
-    - uses: gradle/actions/setup-gradle@main
+    - uses: gradle/actions/setup-gradle@main # using official Gradle can cache android dependencies so its simple.
       with:
        validate-wrappers: false
        cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
