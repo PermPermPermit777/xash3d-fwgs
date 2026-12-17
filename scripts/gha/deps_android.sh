@@ -7,7 +7,6 @@ cd "$GITHUB_WORKSPACE" || exit 1
 # not checked out by default, Android builds ref_gles1 and ref_gl4es
 git submodule update --init --checkout 3rdparty/nanogl 3rdparty/gl4es/gl4es || exit 1
 
-ANDROID_COMMANDLINE_TOOLS_VER="14742923"
 ANDROID_BUILD_TOOLS_VER="36.0.0"
 ANDROID_PLATFORM_VER="android-35"
 ANDROID_NDK_VERSION="30.0.16248370"
@@ -41,7 +40,7 @@ done
 echo "Download Android SDK"
 mkdir -p sdk || exit 1
 pushd sdk || exit 1
-wget https://dl.google.com/android/repository/commandlinetools-linux-${ANDROID_COMMANDLINE_TOOLS_VER}_latest.zip -qO sdk.zip || exit 1
+wget https://dl.google.com/android/repository/commandlinetools-linux_latest.zip -qO sdk.zip || exit 1
 unzip -q sdk.zip || exit 1
 mv cmdline-tools tools
 mkdir -p cmdline-tools
