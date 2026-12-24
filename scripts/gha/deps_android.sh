@@ -47,4 +47,4 @@ export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$ANDROID_HOME/plat
 popd || exit 1
 
 echo "Download all needed tools and Android NDK"
-android sdk install build-tools/36.0.0 platform-tools platforms/android-35 ndk\30.0.16248370
+android sdk install build-tools/36.0.0 platform-tools platforms/android-35 ndk
