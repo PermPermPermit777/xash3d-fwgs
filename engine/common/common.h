@@ -694,6 +694,7 @@ void Host_FinalizeConfig( file_t *f, const char *config );
 // custom.c
 //
 void COM_ClearCustomizationList( customization_t *pHead, qboolean bCleanDecals );
+qboolean COM_IsCustomDecalResource( const resource_t *pResource );
 qboolean COM_CreateCustomization( customization_t *pHead, resource_t *pRes, int playernum, int flags, customization_t **pCust, int *nLumps );
 int COM_SizeofResourceList( resource_t *pList, resourceinfo_t *ri );
 
@@ -734,8 +735,20 @@ typedef enum connprotocol_e
 	PROTO_CURRENT = 0, // Xash3D 49
 	// RIP Xash3D 48
 	PROTO_QUAKE = 2, // Quake 15
-	PROTO_GOLDSRC, // GoldSrc 48
+	PROTO_GOLDSRC_STEAM, // GoldSrc 48
+	PROTO_GOLDSRC_WON46, // GoldSrc 46
+	PROTO_GOLDSRC_WON45, // GoldSrc 45
 } connprotocol_t;
+
+static inline qboolean COM_IsGoldSrcProtocol( connprotocol_t proto )
+{
+	return proto == PROTO_GOLDSRC_STEAM || proto == PROTO_GOLDSRC_WON46 || proto == PROTO_GOLDSRC_WON45;
+}
+
+static inline qboolean COM_IsGoldSrcWONProtocol( connprotocol_t proto )
+{
+	return proto == PROTO_GOLDSRC_WON46 || proto == PROTO_GOLDSRC_WON45;
+}
 
 // shared calls
 struct physent_s;
