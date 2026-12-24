@@ -7,10 +7,6 @@ cd "$GITHUB_WORKSPACE" || exit 1
 # not checked out by default, Android builds ref_gles1 and ref_gl4es
 git submodule update --init --checkout 3rdparty/nanogl 3rdparty/gl4es/gl4es || exit 1
 
-ANDROID_BUILD_TOOLS_VER="36.0.0"
-ANDROID_PLATFORM_VER="android-35"
-ANDROID_NDK_VERSION="30.0.16248370"
-
 BUILD_ONCE_RUN_WITH_SPECIFIC_RUNTIME_VERSION="jbrsdk-21.0.10-linux-x64-b1163.110"
 
 echo "Download JDK 17"
@@ -51,5 +47,4 @@ export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$ANDROID_HOME/plat
 popd || exit 1
 
 echo "Download all needed tools and Android NDK"
-yes | sdkmanager --licenses > /dev/null 2>/dev/null # who even reads licenses? :)
-sdkmanager --install build-tools\;${ANDROID_BUILD_TOOLS_VER} platform-tools platforms\;${ANDROID_PLATFORM_VER} ndk\;${ANDROID_NDK_VERSION}
+android sdk install build-tools/36.0.0 platform-tools platforms/android-35 ndk\30.0.16248370
