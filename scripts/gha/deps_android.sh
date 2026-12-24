@@ -46,5 +46,6 @@ export ANDROID_HOME=$GITHUB_WORKSPACE/sdk
 export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/tools/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/tools/bin
 popd || exit 1
 
-echo "Download all needed tools and Android NDK"
-android sdk install build-tools/36.0.0 platform-tools platforms/android-35 ndk
+echo "Downloading and Check the Package if installed"
+android sdk install build-tools/36.0.0 platform-tools platforms/android-35
+android sdk list --all
