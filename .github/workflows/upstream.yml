@@ -1,4 +1,4 @@
-name: bump all submodule to latest commit
+name: upstream sync
 on:
   schedule:
     - cron:  '0 8 * * 5,6'
