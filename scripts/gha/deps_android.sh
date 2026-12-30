@@ -36,7 +36,7 @@ done
 echo "Download Android SDK"
 mkdir -p sdk || exit 1
 pushd sdk || exit 1
-wget https://dl.google.com/android/repository/commandlinetools-linux-latest.zip -qO sdk.zip || exit 1
+wget https://dl.google.com/android/repository/commandlinetools-linux_latest.zip -qO sdk.zip || exit 1
 unzip -q sdk.zip || exit 1
 mv cmdline-tools tools
 mkdir -p cmdline-tools
