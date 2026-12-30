@@ -1,0 +1,21 @@
+name: bump all submodule to latest commit
+on:
+  schedule:
+    - cron:  '0 8 * * 5,6'
+
+  workflow_dispatch:
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@main
+        with:
+          fetch-depth: 0
+          submodules: true
+      - run: git submodule update --init --checkout --remote 3rdparty/nanogl 3rdparty/gl4es/gl4es
+      - uses: sgoudham/update-git-submodules@main
+      - uses: stefanzweifel/git-auto-commit-action@master
+        with:
+          commit_message: Bump all Submodule to latest commit
+          
