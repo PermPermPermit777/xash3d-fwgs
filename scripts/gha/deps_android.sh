@@ -7,7 +7,7 @@ cd "$GITHUB_WORKSPACE" || exit 1
 # not checked out by default, Android builds ref_gles1 and ref_gl4es
 git submodule update --init --checkout 3rdparty/nanogl 3rdparty/gl4es/gl4es || exit 1
 
-BUILD_ONCE_RUN_WITH_SPECIFIC_RUNTIME_VERSION="jbrsdk-21.0.10-linux-x64-b1163.110"
+BUILD_ONCE_RUN_WITH_SPECIFIC_RUNTIME_VERSION="jbrsdk-21.0.13.1-linux-x64-b1163.136"
 
 echo "Download JDK 17"
 wget https://cache-redirector.jetbrains.com/intellij-jbr/$BUILD_ONCE_RUN_WITH_SPECIFIC_RUNTIME_VERSION.tar.gz -qO- | tar -xzf - || exit 1
